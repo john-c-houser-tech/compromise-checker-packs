@@ -75,6 +75,28 @@ minisign -V -P <pack public key> -m packs/<id>/PACK.yaml
 - **Replacing a key:** a pack key that leaks or is lost is revoked by a
   new `keys.yaml`, without a new release of the tool.
 
+## Packs currently published
+
+Five signed packs ship in this repository. Each has its own directory under
+`packs/`, with the signed `PACK.yaml` beside its `.minisig`. Most new packs
+arrive through the
+[compromise-checker-pack-drafter](https://github.com/john-c-houser-tech/compromise-checker-pack-drafter)
+and are reviewed, checked against vendor advisories, and signed by hand.
+
+| Pack | Version | This version released | What it covers |
+|---|---|---|---|
+| `brotli-2026-10` | 1 | 2026-11-08 | Google Brotli decoder out-of-bounds write (CVE-2026-111497) |
+| `ca-certificates-2026-10` | 2 | 2026-11-21 | Compromised eMudhra intermediate CAs trusted by the system CA store |
+| `dotnet-2026-10` | 1 | 2026-11-09 | ASP.NET Core (Kestrel) HTTP request smuggling |
+| `php2shell-2026-10` | 3 | 2026-11-26 | PHP2Shell remote code execution (CVE-2026-109618, CVE-2026-109619) |
+| `redcap-2026-09` | 1 | 2026-11-27 | REDCap unauthenticated RCE through survey passthrough routing (CVE-2026-90817) |
+
+Dates are UTC, when the version reached `main`. A pack's own `published` field
+is when its first version came out.
+
+See the live [index](index.yaml) for hashes and the current serial number.
+`checker packs pull` is how a machine gets them.
+
 ## Contributing
 
 Pull requests are welcome. NouriLoop LLC reviews each one, checks every
