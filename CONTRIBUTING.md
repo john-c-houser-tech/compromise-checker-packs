@@ -6,9 +6,9 @@ advisory or changelog.
 
 ## Propose a threat
 
-Ideas go in the
-[threat pack ideas discussion](https://github.com/john-c-houser-tech/compromise-checker/discussions)
-on the main repository, or open an issue here. A threat only gets a pack if
+Ideas go in a
+[discussion](https://github.com/john-c-houser-tech/compromise-checker/discussions)
+on the main repository titled "Pack idea: …", or in an issue here. A threat only gets a pack if
 it is being exploited and leaves signs on a server that Compromise Checker
 can see; a candidate that fails either test is turned down however serious it
 is. See
@@ -31,5 +31,5 @@ SLA is given, but each PR gets a reply. Sponsors of a pack are credited in
 the packs repository and in the release notes.
 
 The drafter can do most of the mechanical work (versions, third-party builds,
-detections scaffolding):
+detection scaffolding):
 [compromise-checker-pack-drafter](https://github.com/john-c-houser-tech/compromise-checker-pack-drafter).
