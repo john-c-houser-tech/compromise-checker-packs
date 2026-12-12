@@ -1,9 +1,11 @@
+# ATT&CK techniques (attack), chosen by hand from the sources and accepted by jch, 2026-12-11.
 format: 1
 id: php2shell-2026-10
-version: 3
+version: 4
 title: "PHP2Shell: PHP remote code execution (CVE-2026-109618, CVE-2026-109619)"
 published: 2026-10-30
 cves: [CVE-2026-109618, CVE-2026-109619]
+attack: [T1190]
 exposure:
   # The details leaked on 2026-10-20 (Sansec's timeline); Cloudflare reported
   # the first attacks at 07:43 UTC the next day. The flaws go back to PHP 5.4.
@@ -497,6 +499,7 @@ detections:
       # One crash can log two lines, here and in the kernel's.
       count: {at_least: 6, within: 10m}
     likelihood_ratio: 8
+    attack: [T1190]
   - id: memory-limit-burst
     title: A burst of PHP memory-limit errors
     counts: while_exposed
@@ -506,6 +509,7 @@ detections:
           fields: {message: {glob: "*Allowed memory size of * bytes exhausted*"}}
       count: {at_least: 30, within: 10m}
     likelihood_ratio: 3
+    attack: [T1190]
 remediation:
   - >-
     Upgrade PHP to a fixed package and restart every PHP worker, and Apache where it

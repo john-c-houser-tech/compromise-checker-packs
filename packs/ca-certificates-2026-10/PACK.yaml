@@ -3,12 +3,14 @@
 #   prose (title, mitigations, detections, remediation, references): an AI draft, edited by a person (remediation), read and accepted by jch (draft sha256 49e6427c55b64ee8)
 #   packages: vendor data for CVE-2026-114406 (`drafter fill`)
 #   id, version, window, weight, binary filter: the person's assembly file
+# ATT&CK techniques (attack), chosen by hand from the sources and accepted by jch, 2026-12-11.
 format: 1
 id: ca-certificates-2026-10
-version: 2
+version: 3
 title: Compromised eMudhra intermediate CAs trusted by the system CA store
 published: 2026-11-10
 cves: [CVE-2026-114406]
+attack: [T1557]
 exposure:
   window_start: 2026-10-20T00:00:00Z
   likelihood_ratio: 2

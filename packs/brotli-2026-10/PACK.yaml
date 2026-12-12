@@ -3,12 +3,14 @@
 #   prose (title, mitigations, detections, remediation, references): an AI draft, edited by a person (remediation), read and accepted by jch (draft sha256 f3bf8919dd1697d2)
 #   packages: vendor data for CVE-2026-111497 (`drafter fill`)
 #   id, version, window, weight, binary filter: the person's assembly file
+# ATT&CK techniques (attack), chosen by hand from the sources and accepted by jch, 2026-12-11.
 format: 1
 id: brotli-2026-10
-version: 1
+version: 2
 title: Google Brotli decoder out-of-bounds write (CVE-2026-111497)
 published: 2026-11-08
 cves: [CVE-2026-111497]
+attack: [T1190]
 exposure:
   window_start: 2026-10-22T00:00:00Z
   likelihood_ratio: 3
