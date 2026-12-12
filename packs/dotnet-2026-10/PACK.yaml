@@ -3,13 +3,15 @@
 #   prose (title, mitigations, detections, remediation, references): an AI draft, edited by a person (remediation), read and accepted by jch (draft sha256 7c3310d9e89b33cf)
 #   packages: vendor data for CVE-2026-70188, CVE-2026-88092 (`drafter fill`)
 #   id, version, window, weight, binary filter: the person's assembly file
+# ATT&CK techniques (attack), chosen by hand from the sources and accepted by jch, 2026-12-11.
 format: 1
 id: dotnet-2026-10
-version: 1
+version: 2
 title: 'ASP.NET Core (Kestrel) HTTP request smuggling: security feature bypass and request
   tampering'
 published: 2026-11-09
 cves: [CVE-2026-70188, CVE-2026-88092]
+attack: [T1190]
 exposure:
   window_start: 2026-10-13T00:00:00Z
   likelihood_ratio: 2

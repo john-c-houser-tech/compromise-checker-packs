@@ -1,9 +1,11 @@
+# ATT&CK techniques (attack), chosen by hand from the sources and accepted by jch, 2026-12-11.
 format: 1
 id: redcap-2026-09
-version: 1
+version: 2
 title: "REDCap: unauthenticated remote code execution through survey passthrough routing (CVE-2026-90817)"
 published: 2026-11-27
 cves: [CVE-2026-90817]
+attack: [T1190]
 exposure:
   # The CVE was published on 2026-09-20 and Securifera's write-up followed on
   # 2026-09-27. Unit 42 reported miners installed through it on 2026-10-07, so
@@ -52,6 +54,7 @@ detections:
       key: {glob: "/var/tmp/.syslog-*"}
       state: present
     likelihood_ratio: 20
+    attack: [T1564.001, T1496.001]
   - id: new-ssh-key
     check: ssh.authorized_keys
     likelihood_ratio: 10
