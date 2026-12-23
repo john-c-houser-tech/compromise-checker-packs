@@ -85,11 +85,11 @@ and are reviewed, checked against vendor advisories, and signed by hand.
 
 | Pack | Version | This version released | What it covers |
 |---|---|---|---|
-| `brotli-2026-10` | 1 | 2026-11-08 | Google Brotli decoder out-of-bounds write (CVE-2026-111497) |
-| `ca-certificates-2026-10` | 2 | 2026-11-21 | Compromised eMudhra intermediate CAs trusted by the system CA store |
-| `dotnet-2026-10` | 1 | 2026-11-09 | ASP.NET Core (Kestrel) HTTP request smuggling |
-| `php2shell-2026-10` | 3 | 2026-11-26 | PHP2Shell remote code execution (CVE-2026-109618, CVE-2026-109619) |
-| `redcap-2026-09` | 1 | 2026-11-27 | REDCap unauthenticated RCE through survey passthrough routing (CVE-2026-90817) |
+| `brotli-2026-10` | 2 | 2026-12-12 | Google Brotli decoder out-of-bounds write (CVE-2026-111497) |
+| `ca-certificates-2026-10` | 3 | 2026-12-12 | Compromised eMudhra intermediate CAs trusted by the system CA store |
+| `dotnet-2026-10` | 2 | 2026-12-12 | ASP.NET Core (Kestrel) HTTP request smuggling |
+| `php2shell-2026-10` | 4 | 2026-12-12 | PHP2Shell remote code execution (CVE-2026-109618, CVE-2026-109619) |
+| `redcap-2026-09` | 2 | 2026-12-12 | REDCap unauthenticated RCE through survey passthrough routing (CVE-2026-90817) |
 
 Dates are UTC, when the version reached `main`. A pack's own `published` field
 is when its first version came out.
