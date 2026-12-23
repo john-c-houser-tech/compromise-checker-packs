@@ -1,9 +1,10 @@
 # The packs repository's release index (checker packs index). Signed by
 # hand with the pack key: index.yaml.minisig.
 format: 1
-serial: 9
-issued: 2026-12-12T00:29:29Z
+serial: 10
+issued: 2026-12-23T21:24:15Z
 packs:
+  - {id: "apache-2024-07", version: 1, sha256: "a41d42f93e41cbc9800489827d67a468dd83f6d0b9e5784934b9c90479fd5691"}
   - {id: "brotli-2026-10", version: 2, sha256: "804068e3227f007362c5311d3134a573e2d9d769953b786e676fbf0eff1a2940"}
   - {id: "ca-certificates-2026-10", version: 3, sha256: "9723beb090f13700a03e5d1c3d8ca1e5c4684b351a19b6fc9c06f09c64a08900"}
   - {id: "dotnet-2026-10", version: 2, sha256: "c1618374dba3d4e0d1efcabaee606eaba7cb009d8ae0838b426019a8b13e9f04"}

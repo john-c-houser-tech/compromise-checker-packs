@@ -1,0 +1,132 @@
+# Apache HTTP Server mod_rewrite substitution encoding flaw: scripts run or disclosed (CVE-2024-38474)
+# Assembled by the pack drafter (A.7). Where each part came from:
+#   prose (title, attack, mitigations, detections, remediation, references): an AI draft, edited by a person (detections), read and accepted by jch (draft sha256 437471a2f3dd3ec8)
+#   packages: vendor data for CVE-2024-38474 (`drafter fill`)
+#   id, version, window, weight, binary filter: the person's assembly file
+format: 1
+id: apache-2024-07
+version: 1
+title: 'Apache HTTP Server mod_rewrite substitution encoding flaw: scripts run or disclosed
+  (CVE-2024-38474)'
+published: 2026-12-23
+cves: [CVE-2024-38474]
+attack: [T1190]
+exposure:
+  window_start: 2024-07-01T00:00:00Z
+  likelihood_ratio: 2
+  # A build no entry matches reads "can't judge", never "not affected".
+  other_builds: cant_judge
+  packages:
+    # Ubuntu's own builds
+    - release: "ubuntu:22.04"
+      binary_names: ["apache2-bin"]
+      versions: "2.4.48-3.1ubuntu3"
+      fixed: "2.4.52-1ubuntu4.16"
+      source: "https://ubuntu.com/security/notices/USN-6885-1"
+    - release: "ubuntu:22.04"
+      binary_names: ["apache2-bin"]
+      versions: "2.4.48-3.1ubuntu4"
+      fixed: "2.4.52-1ubuntu4.16"
+      source: "https://ubuntu.com/security/notices/USN-6885-1"
+    - release: "ubuntu:22.04"
+      binary_names: ["apache2-bin"]
+      versions: "2.4.51-2ubuntu*"
+      fixed: "2.4.52-1ubuntu4.16"
+      source: "https://ubuntu.com/security/notices/USN-6885-1"
+    - release: "ubuntu:22.04"
+      binary_names: ["apache2-bin"]
+      versions: "2.4.52-1ubuntu*"
+      fixed: "2.4.52-1ubuntu4.16"
+      source: "https://ubuntu.com/security/notices/USN-6885-1"
+    - release: "ubuntu:24.04"
+      binary_names: ["apache2-bin"]
+      versions: "2.4.57-2ubuntu*"
+      fixed: "2.4.58-1ubuntu8.8"
+      source: "https://ubuntu.com/security/notices/USN-6885-1"
+    - release: "ubuntu:24.04"
+      binary_names: ["apache2-bin"]
+      versions: "2.4.58-1ubuntu*"
+      fixed: "2.4.58-1ubuntu8.8"
+      source: "https://ubuntu.com/security/notices/USN-6885-1"
+    # RHEL, with Rocky Linux and AlmaLinux rebuilds
+    - release: "rhel:9"
+      binary_names: ["httpd", "httpd-core"]
+      versions: "*.el9"
+      fixed: "2.4.57-11.el9_4"
+      source: "https://access.redhat.com/errata/RHSA-2024:4726"
+    - release: "rhel:9"
+      binary_names: ["httpd", "httpd-core"]
+      versions: "*.el9_?"
+      fixed: "2.4.57-11.el9_4"
+      source: "https://access.redhat.com/errata/RHSA-2024:4726"
+    - release: "rhel:9"
+      binary_names: ["httpd", "httpd-core"]
+      versions: "*.el9_?.?"
+      fixed: "2.4.57-11.el9_4"
+      source: "https://access.redhat.com/errata/RHSA-2024:4726"
+    - release: "rhel:9"
+      binary_names: ["httpd", "httpd-core"]
+      versions: "*.el9_?.??"
+      fixed: "2.4.57-11.el9_4"
+      source: "https://access.redhat.com/errata/RHSA-2024:4726"
+    - release: "rhel:9"
+      binary_names: ["httpd", "httpd-core"]
+      versions: "*.el9_??"
+      fixed: "2.4.57-11.el9_4"
+      source: "https://access.redhat.com/errata/RHSA-2024:4726"
+    - release: "rhel:9"
+      binary_names: ["httpd", "httpd-core"]
+      versions: "*.el9_??.?"
+      fixed: "2.4.57-11.el9_4"
+      source: "https://access.redhat.com/errata/RHSA-2024:4726"
+    - release: "rhel:9"
+      binary_names: ["httpd", "httpd-core"]
+      versions: "*.el9_??.??"
+      fixed: "2.4.57-11.el9_4"
+      source: "https://access.redhat.com/errata/RHSA-2024:4726"
+  stale_code: {programs: ["apache2", "httpd"]}
+mitigations: []
+detections:
+- id: worker-child
+  check: web.worker_child
+  likelihood_ratio: 10
+- id: web-script-files
+  check: files.web
+  likelihood_ratio: 4
+- id: new-script-hit
+  check: web.new_script_hit
+  likelihood_ratio: 20
+remediation:
+- Upgrade the Apache HTTP Server to your distribution's fixed package and restart it. Red
+  Hat found no practical mitigation and asks for the update as soon as possible.
+- On Ubuntu, make sure the later regression updates are installed too (USN-6885-4 and USN-6885-6),
+  because the first fix for this flaw was incomplete. A standard system update installs them.
+- After upgrading, some RewriteRules that capture and substitute unsafely will fail. Add the
+  UnsafeAllow3F rewrite flag only to a rule you have reviewed and actually need, because the
+  flag brings back the unsafe behaviour for that rule.
+- If the site does not need mod_rewrite, disable the module, as Red Hat suggests. The flaw
+  needs mod_rewrite to be loaded and used.
+- Review every RewriteRule directive for rules that capture part of the request and substitute
+  it into a file path. Red Hat says only configurations with such unsafe rules are affected.
+- Red Hat says exploitation needs the attacker to be able to upload files to the server. Check
+  upload directories, and other directories the configuration permits, for scripts you did
+  not put there, and remove any you find.
+- The flaw can disclose the source of CGI scripts. If it may have been reached, treat any
+  credentials or secrets in those scripts as exposed and change them.
+- This flaw is in CISA's Known Exploited Vulnerabilities catalog with forensic triage required.
+  Follow CISA's BOD 26-04 guidance and its forensics triage requirements for any exposed host.
+references:
+- https://nvd.nist.gov/vuln/detail/CVE-2024-38474
+- https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2024-38474
+- https://httpd.apache.org/security/vulnerabilities_24.html
+- https://www.cve.org/CVERecord?id=CVE-2024-38474
+- https://bugzilla.redhat.com/show_bug.cgi?id=2295013
+- https://ubuntu.com/security/CVE-2024-38474
+- https://ubuntu.com/security/notices/USN-6885-1
+- https://ubuntu.com/security/notices/USN-6885-3
+- https://ubuntu.com/security/notices/USN-6885-4
+- https://ubuntu.com/security/notices/USN-6885-5
+- https://ubuntu.com/security/notices/USN-6885-6
+- https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+- https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk
+- https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk
