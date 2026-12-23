@@ -77,7 +77,7 @@ minisign -V -P <pack public key> -m packs/<id>/PACK.yaml
 
 ## Packs currently published
 
-Five signed packs ship in this repository. Each has its own directory under
+Six signed packs ship in this repository. Each has its own directory under
 `packs/`, with the signed `PACK.yaml` beside its `.minisig`. Most new packs
 arrive through the
 [compromise-checker-pack-drafter](https://github.com/john-c-houser-tech/compromise-checker-pack-drafter)
@@ -85,6 +85,7 @@ and are reviewed, checked against vendor advisories, and signed by hand.
 
 | Pack | Version | This version released | What it covers |
 |---|---|---|---|
+| `apache-2024-07` | 1 | 2026-12-23 | Apache HTTP Server mod_rewrite flaw that can run or expose scripts (CVE-2024-38474) |
 | `brotli-2026-10` | 2 | 2026-12-12 | Google Brotli decoder out-of-bounds write (CVE-2026-111497) |
 | `ca-certificates-2026-10` | 3 | 2026-12-12 | Compromised eMudhra intermediate CAs trusted by the system CA store |
 | `dotnet-2026-10` | 2 | 2026-12-12 | ASP.NET Core (Kestrel) HTTP request smuggling |
