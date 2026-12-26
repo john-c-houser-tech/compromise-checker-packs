@@ -294,7 +294,8 @@ exposure:
       binary_names: ["aspnet-runtime-8.0"]
       fixed: "8.0.32.sdk132-1"
       source: "https://archive.archlinux.org/packages/a/aspnet-runtime-8.0/"
-    # .NET 6 and 7 get no more fixes, and Arch no longer has them.
+    # .NET 6 and 7 get no more fixes, and Arch no longer has them. Ubuntu's page doesn't say
+    # they're affected: their last source releases still have the code the fixes changed.
     - release: "arch"
       binary_names: ["aspnet-runtime-6.0", "aspnet-runtime-7.0"]
       fixed: null
@@ -314,8 +315,9 @@ remediation:
 - Install the .NET security update from your distribution. Ubuntu says a standard system update
   makes all the necessary changes; on RHEL, apply Red Hat's .NET update for your .NET version
   (RHSA-2026:86168, 86169, 86171, 86172, 86193 or 86195); on Arch, do a full system upgrade.
-  Arch no longer has .NET 6 and 7, which get no more fixes. Move those applications to a
-  supported version and remove the old packages.
+  Arch no longer has .NET 9, so an upgrade leaves it as it is. Nor does it have .NET 6 and 7,
+  which get no more fixes. Move those applications to .NET 10 or later and remove the old
+  packages.
 - After updating, restart every service that runs an ASP.NET Core application, so that none
   keeps running on the old runtime.
 - Neither Red Hat nor Ubuntu offers a workaround that meets its own criteria, so patching
