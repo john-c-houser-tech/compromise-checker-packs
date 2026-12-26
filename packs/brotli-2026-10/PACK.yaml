@@ -3,10 +3,12 @@
 #   prose (title, mitigations, detections, remediation, references): an AI draft, edited by a person (remediation), read and accepted by jch (draft sha256 f3bf8919dd1697d2)
 #   packages: vendor data for CVE-2026-111497 (`drafter fill`)
 #   id, version, window, weight, binary filter: the person's assembly file
+#   Arch's packages (version 3): proposed from Arch's package archive (`drafter propose --arch`)
+#     and added by hand, with the remediation's words on Arch
 # ATT&CK techniques (attack), chosen by hand from the sources and accepted by jch, 2026-12-11.
 format: 1
 id: brotli-2026-10
-version: 2
+version: 3
 title: Google Brotli decoder out-of-bounds write (CVE-2026-111497)
 published: 2026-11-08
 cves: [CVE-2026-111497]
@@ -271,6 +273,36 @@ exposure:
       versions: "26.*module?el9*+????????"
       fixed: null
       source: "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-111497.json"
+    # Arch's own builds (Omarchy uses them too), from its package archive: the first with
+    # brotli 1.2.1. Arch's Node.js uses this library.
+    - release: "arch"
+      binary_names: ["brotli", "python-brotli", "lib32-brotli"]
+      fixed: "1.2.1-1"
+      source: "https://archive.archlinux.org/packages/b/brotli/"
+    # Arch dropped it in 2019, at brotli 1.0.7.
+    - release: "arch"
+      binary_names: ["python2-brotli"]
+      fixed: null
+      source: "https://nvd.nist.gov/vuln/detail/CVE-2026-111497"
+    # Arch's .NET has its own copy of Brotli: the first builds of Microsoft's fixed releases,
+    # 10.0.14, 9.0.22 and 8.0.33 (https://github.com/dotnet/announcements/issues/494)
+    - release: "arch"
+      binary_names: ["dotnet-runtime", "dotnet-runtime-10.0"]
+      fixed: "10.0.14.sdk114-1"
+      source: "https://archive.archlinux.org/packages/d/dotnet-runtime-10.0/"
+    - release: "arch"
+      binary_names: ["dotnet-runtime-9.0"]
+      fixed: "9.0.22.sdk123-1"
+      source: "https://archive.archlinux.org/packages/d/dotnet-runtime-9.0/"
+    - release: "arch"
+      binary_names: ["dotnet-runtime-8.0"]
+      fixed: "8.0.33.sdk133-1"
+      source: "https://archive.archlinux.org/packages/d/dotnet-runtime-8.0/"
+    # .NET 3.1, 6 and 7 carry Brotli 1.0.9 and get no more fixes; Arch no longer has them.
+    - release: "arch"
+      binary_names: ["dotnet-runtime-3.1", "dotnet-runtime-6.0", "dotnet-runtime-7.0"]
+      fixed: null
+      source: "https://nvd.nist.gov/vuln/detail/CVE-2026-111497"
 mitigations: []
 detections:
 - id: service-segfault
@@ -292,13 +324,15 @@ detections:
   likelihood_ratio: 5
 remediation:
 - Update the system Brotli library to the fixed package from your distribution's advisory
-  (Ubuntu's USNs or Red Hat's errata).
+  (Ubuntu's USNs or Red Hat's errata). On Arch, do a full system upgrade.
 - After updating, restart every service that loaded the Brotli library, or reboot. Running
   processes keep the old, vulnerable copy in memory until they restart. Examples are web servers,
   Node.js applications and .NET applications.
 - Red Hat says some Node.js and .NET builds on Red Hat Enterprise Linux carry their own bundled
-  copy of Brotli instead of the system library. Update those runtimes to their fixed packages
-  too.
+  copy of Brotli instead of the system library. Arch's .NET packages do too. Update those
+  runtimes to their fixed packages too. Arch no longer has .NET 9, so an upgrade leaves it as
+  it is. Nor does it have .NET 3.1, 6 and 7, which get no more fixes. Move those applications
+  to .NET 10 or later and remove the old packages.
 - 'Check for applications, language packages and container images that bundle their own copy
   of Brotli, and update each one. Updating the system library does not fix a bundled copy.
   This pack doesn''t judge .NET on Ubuntu: update its .NET runtimes from Ubuntu''s own advisory.'

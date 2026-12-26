@@ -1,13 +1,13 @@
 # The packs repository's release index (checker packs index). Signed by
 # hand with the pack key: index.yaml.minisig.
 format: 1
-serial: 10
-issued: 2026-12-23T21:24:15Z
+serial: 11
+issued: 2026-12-26T03:26:24Z
 packs:
-  - {id: "apache-2024-07", version: 1, sha256: "a41d42f93e41cbc9800489827d67a468dd83f6d0b9e5784934b9c90479fd5691"}
-  - {id: "brotli-2026-10", version: 2, sha256: "804068e3227f007362c5311d3134a573e2d9d769953b786e676fbf0eff1a2940"}
-  - {id: "ca-certificates-2026-10", version: 3, sha256: "9723beb090f13700a03e5d1c3d8ca1e5c4684b351a19b6fc9c06f09c64a08900"}
-  - {id: "dotnet-2026-10", version: 2, sha256: "c1618374dba3d4e0d1efcabaee606eaba7cb009d8ae0838b426019a8b13e9f04"}
-  - {id: "php2shell-2026-10", version: 4, sha256: "0d0e844fca47917961a885e8cf796f3b241783857a8fb239e164a617a9ff33bb"}
+  - {id: "apache-2024-07", version: 2, sha256: "ef8a7c9517005c27b3565b0e33ec5671ceb4acdcd46ee271ae414ed6e55a742a"}
+  - {id: "brotli-2026-10", version: 3, sha256: "848f5d6f2fbec4e1ed752dfc193127215e418284351c4c2c294fdf75c372177a"}
+  - {id: "ca-certificates-2026-10", version: 4, sha256: "3fd17e65c0361e89658e8c1979f9ec7b8f96535f61c1cde842ed120d41e7d00f"}
+  - {id: "dotnet-2026-10", version: 3, sha256: "da035e688b31152aaae4a7b1db8e465950d873ad12b716268eac886c4cd94379"}
+  - {id: "php2shell-2026-10", version: 5, sha256: "2585981bf53db92947554ec6d6ea307a3ee62867d5f3eef827772ed328cd242d"}
   - {id: "redcap-2026-09", version: 2, sha256: "ecb240c2b794cee06004161895e30c2cf787f1b28329aeda932c7b0e323f7782"}
 withdrawn: []
