@@ -279,6 +279,11 @@ exposure:
       binary_names: ["brotli", "python-brotli", "lib32-brotli"]
       fixed: "1.2.1-1"
       source: "https://archive.archlinux.org/packages/b/brotli/"
+    # Arch dropped it in 2019, at brotli 1.0.7.
+    - release: "arch"
+      binary_names: ["python2-brotli"]
+      fixed: null
+      source: "https://nvd.nist.gov/vuln/detail/CVE-2026-111497"
     # Arch's .NET has its own copy of Brotli: the first builds of Microsoft's fixed releases,
     # 10.0.14, 9.0.22 and 8.0.33 (https://github.com/dotnet/announcements/issues/494)
     - release: "arch"
@@ -325,8 +330,9 @@ remediation:
   Node.js applications and .NET applications.
 - Red Hat says some Node.js and .NET builds on Red Hat Enterprise Linux carry their own bundled
   copy of Brotli instead of the system library. Arch's .NET packages do too. Update those
-  runtimes to their fixed packages too. Arch no longer has .NET 3.1, 6 and 7, which get no
-  more fixes. Remove those packages.
+  runtimes to their fixed packages too. Arch no longer has .NET 9, so an upgrade leaves it as
+  it is. Nor does it have .NET 3.1, 6 and 7, which get no more fixes. Move those applications
+  to .NET 10 or later and remove the old packages.
 - 'Check for applications, language packages and container images that bundle their own copy
   of Brotli, and update each one. Updating the system library does not fix a bundled copy.
   This pack doesn''t judge .NET on Ubuntu: update its .NET runtimes from Ubuntu''s own advisory.'
