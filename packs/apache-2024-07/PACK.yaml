@@ -3,9 +3,11 @@
 #   prose (title, attack, mitigations, detections, remediation, references): an AI draft, edited by a person (detections), read and accepted by jch (draft sha256 437471a2f3dd3ec8)
 #   packages: vendor data for CVE-2024-38474 (`drafter fill`)
 #   id, version, window, weight, binary filter: the person's assembly file
+#   Arch's packages (version 2): proposed from Arch's package archive (`drafter propose --arch`)
+#     and added by hand
 format: 1
 id: apache-2024-07
-version: 1
+version: 2
 title: 'Apache HTTP Server mod_rewrite substitution encoding flaw: scripts run or disclosed
   (CVE-2024-38474)'
 published: 2026-12-23
@@ -84,6 +86,12 @@ exposure:
       versions: "*.el9_??.??"
       fixed: "2.4.57-11.el9_4"
       source: "https://access.redhat.com/errata/RHSA-2024:4726"
+    # Arch's own builds (Omarchy uses them too), from its package archive: the Apache project
+    # fixed this in 2.4.60, which Arch had the same day, 2024-07-01.
+    - release: "arch"
+      binary_names: ["apache"]
+      fixed: "2.4.60-1"
+      source: "https://archive.archlinux.org/packages/a/apache/"
   stale_code: {programs: ["apache2", "httpd"]}
 mitigations: []
 detections:

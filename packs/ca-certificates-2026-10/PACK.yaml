@@ -3,10 +3,12 @@
 #   prose (title, mitigations, detections, remediation, references): an AI draft, edited by a person (remediation), read and accepted by jch (draft sha256 49e6427c55b64ee8)
 #   packages: vendor data for CVE-2026-114406 (`drafter fill`)
 #   id, version, window, weight, binary filter: the person's assembly file
+#   Arch's packages (version 4): proposed from Arch's package archive (`drafter propose --arch`)
+#     and added by hand, with the remediation's words on Arch
 # ATT&CK techniques (attack), chosen by hand from the sources and accepted by jch, 2026-12-11.
 format: 1
 id: ca-certificates-2026-10
-version: 3
+version: 4
 title: Compromised eMudhra intermediate CAs trusted by the system CA store
 published: 2026-11-10
 cves: [CVE-2026-114406]
@@ -117,12 +119,21 @@ exposure:
       fixed: "20260816ubuntu0.26.10.1"
       source: "https://launchpad.net/ubuntu/+source/ca-certificates/20260816ubuntu0.26.10.1"
       native: true
+    # Arch's own builds (Omarchy uses them too), from its package archive. Its list is Mozilla's:
+    # NSS 3.131.1 removed emSign ECC Root CA - G3, and Arch had it on 2026-10-20. Comodo AAA
+    # Services root is still in the package, for email only: checked in the builds from 3.120-1
+    # to 3.135-1, none trusts it for websites.
+    - release: "arch"
+      binary_names: ["ca-certificates-mozilla"]
+      fixed: "3.131.1-1"
+      source: "https://archive.archlinux.org/packages/c/ca-certificates-mozilla/"
 mitigations: []
 detections: []
 remediation:
 - 'Update ca-certificates now to the fixed build from your vendor, which distrusts the compromised
   eMudhra certificates: RHEL 9 RHSA-2026:88459, RHEL 10 RHSA-2026:88455, or the Rocky Linux
-  and AlmaLinux rebuilds of them. On Ubuntu, 20260816ubuntu0.XX.1 or later (from 2026-10-20).
+  and AlmaLinux rebuilds of them. On Arch, do a full system upgrade (ca-certificates-mozilla
+  3.131.1-1 or later, from 2026-10-20). On Ubuntu, 20260816ubuntu0.XX.1 or later (from 2026-10-20).
   If Java or Mono programs on the host rely on their own certificate stores, take .2 (2026-11-05),
   which also updates those stores.'
 - 'If you can''t update yet, add the two root CAs that signed the compromised intermediates
