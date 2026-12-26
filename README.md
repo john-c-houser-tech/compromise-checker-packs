@@ -85,12 +85,15 @@ and are reviewed, checked against vendor advisories, and signed by hand.
 
 | Pack | Version | This version released | What it covers |
 |---|---|---|---|
-| `apache-2024-07` | 1 | 2026-12-23 | Apache HTTP Server mod_rewrite flaw that can run or expose scripts (CVE-2024-38474) |
-| `brotli-2026-10` | 2 | 2026-12-12 | Google Brotli decoder out-of-bounds write (CVE-2026-111497) |
-| `ca-certificates-2026-10` | 3 | 2026-12-12 | Compromised eMudhra intermediate CAs trusted by the system CA store |
-| `dotnet-2026-10` | 2 | 2026-12-12 | ASP.NET Core (Kestrel) HTTP request smuggling |
-| `php2shell-2026-10` | 4 | 2026-12-12 | PHP2Shell remote code execution (CVE-2026-109618, CVE-2026-109619) |
+| `apache-2024-07` | 2 | 2026-12-26 | Apache HTTP Server mod_rewrite flaw that can run or expose scripts (CVE-2024-38474) |
+| `brotli-2026-10` | 3 | 2026-12-26 | Google Brotli decoder out-of-bounds write (CVE-2026-111497) |
+| `ca-certificates-2026-10` | 4 | 2026-12-26 | Compromised eMudhra intermediate CAs trusted by the system CA store |
+| `dotnet-2026-10` | 3 | 2026-12-26 | ASP.NET Core (Kestrel) HTTP request smuggling |
+| `php2shell-2026-10` | 5 | 2026-12-26 | PHP2Shell remote code execution (CVE-2026-109618, CVE-2026-109619) |
 | `redcap-2026-09` | 2 | 2026-12-12 | REDCap unauthenticated RCE through survey passthrough routing (CVE-2026-90817) |
+
+The versions of 2026-12-26 also judge Arch's packages, and need Compromise
+Checker 0.3.10 or later. Earlier checkers keep the versions they have.
 
 Dates are UTC, when the version reached `main`. A pack's own `published` field
 is when its first version came out.
