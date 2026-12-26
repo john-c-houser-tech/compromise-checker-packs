@@ -429,16 +429,22 @@ exposure:
       fixed: "8.5.12-1"
       source: https://blog.remirepo.net/post/2026/10/22/PHP-version-8.2.35-8.3.36-8.4.27-8.5.12
     # Arch's own builds (Omarchy uses them too), from its package archive: PHP's releases of
-    # 2026-10-22, 8.5.12 and 8.3.36, uploaded as 8.5.12-1 and 8.3.36-1. php-legacy is Arch's
+    # 2026-10-21, 8.5.12 and 8.3.36, uploaded as 8.5.12-1 and 8.3.36-1. php-legacy is Arch's
     # older line. Arch's php holds only the command-line PHP, so it isn't named.
     - release: arch
-      binary_names: [php-fpm, php-apache, php-cgi]
+      binary_names: [php-fpm, php-apache, php-cgi, php-embed]
       fixed: "8.5.12-1"
       source: https://archive.archlinux.org/packages/p/php-fpm/
     - release: arch
-      binary_names: [php-legacy-fpm, php-legacy-apache, php-legacy-cgi]
+      binary_names: [php-legacy-fpm, php-legacy-apache, php-legacy-cgi, php-legacy-embed]
       fixed: "8.3.36-1"
       source: https://archive.archlinux.org/packages/p/php-legacy-fpm/
+    # Arch's PHP 7.4, last built in 2022, gets no fix: PHP's advisories name every version
+    # below 8.2.35.
+    - release: arch
+      binary_names: [php7-fpm, php7-apache, php7-cgi, php7-embed]
+      fixed: null
+      source: https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w
     # PHP 8.6 pre-releases: no release candidate is known to carry the fix.
     - release: "ubuntu:22.04"
       binary_names: [php8.6-fpm, libapache2-mod-php8.6, php8.6-cgi, php8.6-litespeed]
@@ -523,8 +529,10 @@ detections:
     attack: [T1190]
 remediation:
   - >-
-    Upgrade PHP to a fixed package and restart every PHP worker, and Apache where it
-    runs mod_php: this pack can't detect an Apache left running on the old module.
+    Upgrade PHP to a fixed package and restart every PHP worker, and Apache or uWSGI
+    where it runs PHP itself: this pack can't detect either one left running on the old
+    module. Arch no longer has PHP 7.4 (the php7 packages), which gets no fix. Move to a
+    supported version and remove those packages.
   - >-
     On PHP 8.3 and later, October's fix for CVE-2026-109619 was incomplete:
     CVE-2026-129481 (8.3 and up) and CVE-2026-129182 (8.5) reach the same kind of
@@ -538,10 +546,9 @@ remediation:
     read as possibly disclosed: rotate application keys, database passwords, API
     keys and TLS private keys, and invalidate sessions.
   - >-
-    Check PHP this pack doesn't list: cPanel's and Plesk's own packages, Arch's
-    php-embed and php-legacy-embed (uWSGI's PHP uses them), and software that bundles
-    its own PHP. Ubuntu 20.04 and older (USN-8948-2) and RHEL 8 have vendor fixes this
-    version of the pack doesn't judge.
+    Check PHP this pack doesn't list: cPanel's and Plesk's own packages, and software
+    that bundles its own PHP. Ubuntu 20.04 and older (USN-8948-2) and RHEL 8 have vendor
+    fixes this version of the pack doesn't judge.
 references:
   - https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching
   - https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w
